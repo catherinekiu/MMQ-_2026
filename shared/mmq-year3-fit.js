@@ -17,8 +17,10 @@
     if(!g.getClientRects().length)continue;
     const cols=Number(g.style.getPropertyValue("--cols"))||(g.classList.contains("practice-grid")&&g.classList.contains("chair-grid")?10:4);
     const rows=Math.ceil(g.children.length/cols);
-    const top=(g.parentElement.classList.contains("array-zone")?g.parentElement.getBoundingClientRect().top+25:g.getBoundingClientRect().top)+window.scrollY;
-    const reserve=g.id==="learnGrid"&&g.classList.contains("array-grid")&&w<820?66:45;
+    const zone=g.parentElement;
+    const guides=zone.classList.contains("array-zone") ? Math.max(0,...Array.from(zone.querySelectorAll(".axis-note"),n=>n.getBoundingClientRect().height)) + 20 : 0;
+    const top=zone.classList.contains("array-zone")?zone.getBoundingClientRect().top+guides:g.getBoundingClientRect().top;
+    const reserve=g.id==="learnGrid"&&g.classList.contains("array-grid")&&w<820?48:45;
     set(g,rows,Math.max(110,h-top-reserve));
    }
   }

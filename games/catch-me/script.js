@@ -149,7 +149,7 @@
       selectionHint: "Choose one table below, or mix 2–8 tables. Selecting one type clears the other.",
       mixed: "Mixed Times Tables", mixedHelp: "Choose any 2–8 tables, or select all ×2–×9.", mixedAll: "Select all ×2–×9", mixedClear: "Clear", question: "Question",
       attempts: "Attempts", correct: "Correct", score: "Score", end: "End game",
-      touchHelp: "Move the basket with your mouse, click/tap a lane, use ← →, and hold SPACE or ⚡ to make apples fall faster.",
+      touchHelp: "Tap a lane or use ← → to move. Hold ⚡ to speed up.",
       fastDrop: "FAST DROP!",
       finished: "Game finished!", timeSpent: "Time", speedRate: "Attempts/min", accuracy: "Accuracy",
       fluency: "Fluency", again: "Play again", fixedTimed: "Competency mode is fixed at 60 seconds.",
@@ -182,7 +182,7 @@
       slow: "慢", medium: "中", fast: "快", chooseTable: "选择乘法表",
       selectionHint: "请选择一个乘法表，或混合 2–8 个乘法表。选择其中一种会清除另一种。",
       mixed: "混合乘法表", mixedHelp: "请选择 2–8 个乘法表，或全选 ×2–×9。", mixedAll: "全选 ×2–×9", mixedClear: "清除", question: "题目", attempts: "作答次数", correct: "答对", score: "得分",
-      end: "结束游戏", touchHelp: "用滑鼠、点击跑道或 ← → 移动篮子；按住空格键或 ⚡可让苹果更快掉落。", fastDrop: "快速掉落！", finished: "游戏结束！",
+      end: "结束游戏", touchHelp: "点击跑道或使用 ← → 移动。按住 ⚡ 加速。", fastDrop: "快速掉落！", finished: "游戏结束！",
       timeSpent: "用时", speedRate: "每分钟作答数", accuracy: "正确率", fluency: "流畅度", again: "再玩一次",
       cheerAmazing: "太棒了！", cheerGreat: "做得很好！", cheerNice: "做得不错！", cheerTry: "继续加油！",
       titleAmazing: "你是接苹果小明星！", titleGreat: "接得真棒！", titleNice: "表现不错！", titleTry: "继续努力！",
@@ -527,6 +527,7 @@
     basketXPercent = 50;
     updateBasket();
     $("feedbackOverlay").classList.add("hidden");
+    $("feedback").replaceChildren();
 
     const b = activeTable();
     const a = M.randInt(1, 9);
@@ -538,6 +539,7 @@
     if (!Array.isArray(distractors)) distractors = fallback.multiplicationDistractors.call(fallback, a, b, 2);
     const values = M.shuffle([ans, ...distractors.slice(0, 2)]);
 
+    sizeCatchArt();
     clearApples();
     values.slice(0, 3).forEach((value, i) => {
       const lane = document.querySelector(`.lane-${i}`);
@@ -585,6 +587,17 @@
     raf = requestAnimationFrame(loop);
   }
 
+  function sizeCatchArt() {
+    const field = $("catchField");
+    const w = field.clientWidth, h = field.clientHeight;
+    if (!w || !h) return;
+    const apple = Math.max(30, Math.min(128, w / 3 * .72, h * .33));
+    const basket = Math.max(34, Math.min(142, w / 3 * .90, h * .39));
+    field.style.setProperty("--apple-size", apple+"px");
+    field.style.setProperty("--basket-size", basket+"px");
+  }
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(sizeCatchArt).observe($("catchField"));
+  window.addEventListener("resize", sizeCatchArt);
   function loop(ts) {
     if (!isPlaying() || questionResolved) return;
     const dt = lastFrame ? Math.min(.04, (ts - lastFrame) / 1000) : .016;
@@ -593,7 +606,8 @@
     const fieldHeight = $("catchField").clientHeight || 470;
     const basketHeight = $("basket").getBoundingClientRect().height || 120;
     const appleHeight = appleEls[0]?.getBoundingClientRect().height || 112;
-    const catchY = Math.max(12, fieldHeight - basketHeight - appleHeight * 0.65 - 10);
+    // Meet the visible basket opening, rather than an arbitrary point above it.
+    const catchY = Math.max(0, fieldHeight - 6 - basketHeight * 0.64 - appleHeight * 0.90);
 
     // Consistent answer window across different screen heights.
     fallProgress = Math.min(1, fallProgress + fallSpeed * dt / 420);
