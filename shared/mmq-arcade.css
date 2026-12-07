@@ -1,0 +1,40 @@
+
+/* Kid-friendly countdown and per-game Hall of Fame */
+.arcade-player-card,.arcade-leaderboard{box-sizing:border-box;margin:18px 0;padding:clamp(14px,3vw,26px);border:2px solid #b7d9fa;border-radius:26px;background:linear-gradient(145deg,#fff,#eef8ff);color:#183968;box-shadow:0 8px 0 #d5eaff,0 14px 30px #16376412;min-width:0}
+body[data-arcade-game="catch-me"] .arcade-player-card,body[data-arcade-game="catch-me"] .arcade-leaderboard{background:linear-gradient(145deg,#fffef5,#e8fbd9);border-color:#b4df91;box-shadow:0 8px 0 #d2ecb9,0 14px 30px #16376412;color:#244b30}
+.arcade-player-card label{display:block;font-weight:900;font-size:clamp(17px,3vw,23px);margin-bottom:8px}
+.arcade-player-card input{font:inherit;font-size:16px;box-sizing:border-box;display:block;width:100%;max-width:440px;border:2px solid #8bb6d6;border-radius:14px;padding:12px 14px;color:#16364d;background:#fff;min-height:46px}
+.arcade-player-card small{display:block;margin-top:7px;font-size:13px}
+.arcade-board-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.arcade-board-head h2{font-size:clamp(21px,4vw,34px);line-height:1.15;margin:0;color:inherit}
+.arcade-board-head p{font-size:clamp(12px,2.5vw,16px);margin:5px 0 0;color:inherit}
+.arcade-trophy{flex:0 0 auto;display:grid;place-items:center;width:clamp(48px,9vw,78px);aspect-ratio:1;border-radius:22px;background:linear-gradient(145deg,#fff9bb,#ffcd47);font-size:clamp(29px,6vw,48px);box-shadow:0 5px 0 #e5ab29}
+.arcade-board-tabs{display:flex;gap:8px;margin:12px 0}
+.arcade-page-btn{flex:1;border:2px solid #b6bde9;border-radius:14px;background:#fff;color:#403674;min-height:46px;font:inherit;font-weight:900;padding:9px 6px;cursor:pointer}
+.arcade-page-btn[aria-pressed="true"]{background:linear-gradient(135deg,#6946d7,#8a53db);color:white;border-color:#6744ca;box-shadow:0 4px 0 #483099}
+.arcade-ranks{list-style:none;padding:0;margin:16px 0;display:grid;gap:7px}
+.arcade-rank-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;border:1px solid #d3e1f4;border-radius:14px;background:#fff;padding:9px 12px;min-height:48px;box-sizing:border-box}
+.arcade-rank-row.podium-0:not(.empty){background:linear-gradient(110deg,#fff1ad,#fffdf0);border-color:#e7bb44}
+.arcade-rank-row.podium-1:not(.empty){background:linear-gradient(110deg,#e2ebf4,#fff);border-color:#b5c9d9}
+.arcade-rank-row.podium-2:not(.empty){background:linear-gradient(110deg,#ffdfbd,#fffaf4);border-color:#e7bc99}
+.arcade-rank{font-size:22px;font-weight:900;text-align:center}
+.arcade-person{min-width:0;overflow-wrap:anywhere;text-align:left}
+.arcade-person strong{display:block;font-size:clamp(13px,2.5vw,17px)}
+.arcade-person small{display:block;font-size:11px;color:#526078;margin-top:3px}
+.arcade-points{color:#724a00;font-weight:900;font-size:clamp(15px,3vw,21px);white-space:nowrap}
+.arcade-rank-row.empty{opacity:.73}.arcade-rank-row.empty .arcade-person strong{font-weight:600}
+.arcade-board-note{font-size:12px;line-height:1.5;margin:7px 0 0;text-align:left}
+.arcade-board-notice{border-radius:12px;background:#e0f7d3;padding:10px;color:#235528;font-weight:800}
+#arcadeCountdown[hidden]{display:none!important}
+#arcadeCountdown{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:12px;background:radial-gradient(ellipse at 50% 35%,#086a94ee,#152353f5);box-sizing:border-box;touch-action:none}
+body[data-arcade-game="catch-me"] #arcadeCountdown{background:radial-gradient(ellipse at 50% 35%,#208951ee,#174131f5)}
+.arcade-count-card{width:min(92vw,420px);max-height:95vh;max-height:95dvh;overflow:auto;box-sizing:border-box;text-align:center;border:3px solid #ffffffb0;border-radius:clamp(22px,5vw,36px);padding:clamp(12px,3vh,28px);color:#fff;background:linear-gradient(155deg,#ffffff29,#ffffff10);box-shadow:0 16px 50px #0005}
+.arcade-count-mascot{display:block;margin:0 auto 5px;width:clamp(42px,14vh,110px);height:clamp(42px,14vh,110px);object-fit:contain;filter:drop-shadow(0 6px 12px #0005)}
+.arcade-count-card h2{color:#fff;font-size:clamp(20px,5vw,32px);line-height:1.1;margin:4px 0}
+.arcade-count-card p{font-size:clamp(12px,3vw,16px);margin:8px 0 0}
+#arcadeCountdownNumber{margin:10px auto;display:grid;place-items:center;width:clamp(88px,28vh,168px);aspect-ratio:1;border:5px solid #fff4c4;border-radius:50%;font-weight:1000;font-size:clamp(55px,19vh,120px);line-height:1;color:#743b00;background:radial-gradient(circle at 35% 25%,#fff9c1,#ffd34b 58%,#ff9d2c);box-shadow:0 7px 0 #be6b15,0 0 32px #ffdc6b70;font-variant-numeric:tabular-nums}
+.arcade-count-pop{animation:arcadeCountPop .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes arcadeCountPop{0%{transform:scale(.8)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(max-width:480px){.arcade-rank-row{grid-template-columns:32px minmax(0,1fr) auto;gap:6px;padding:8px}.arcade-rank{font-size:19px}}
+@media(max-height:430px) and (orientation:landscape){.arcade-count-card{padding:10px 18px}.arcade-count-mascot{width:48px;height:48px}.arcade-count-card h2{font-size:23px}#arcadeCountdownNumber{width:100px;font-size:65px;margin:6px auto}}
+@media(prefers-reduced-motion:reduce){.arcade-count-pop{animation:none}}

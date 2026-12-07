@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MMQ! • Array Model</title>
+  <link rel="stylesheet" href="../../shared/mmq-shell.css">
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../shared/mmq-year3-fit.css">
+<link rel="stylesheet" href="../../shared/mmq-kids-polish.css">
+</head>
+<body class="mmq-concept">
+<main class="app-shell">
+  <div class="mmq-topnav">
+    <a id="homeLink" class="mmq-home" href="../../START_HERE_EN_GB.html">← <span data-i18n="home">MMQ! Home</span></a>
+    <div class="lang-row" role="group" aria-label="Language">
+      <button id="langEn" class="mmq-mini-btn" type="button">English</button>
+      <button id="langZh" class="mmq-mini-btn" type="button">中文</button>
+    </div>
+  </div>
+
+  <header class="hero mmq-card">
+    <img class="hero-art" src="assets/mission_badge.png" alt="" aria-hidden="true">
+    <div class="hero-copy"><span class="mmq-pill" data-i18n="stage">Cognitive Support</span><h1 data-i18n="title">Array Model</h1><p data-i18n="subtitle">See multiplication as rows and equal groups.</p></div>
+  </header>
+
+  <nav class="mode-tabs" aria-label="Mode">
+    <button id="learnTab" class="mode-tab active" type="button"><span aria-hidden="true">🔎</span> <span data-i18n="learn">Learn</span></button>
+    <button id="practiceTab" class="mode-tab" type="button"><span aria-hidden="true">🏙️</span> <span data-i18n="practice">Mission Practice</span></button>
+  </nav>
+
+  <section id="learnPanel" class="panel mmq-card">
+    <div class="panel-head"><div><h2 data-i18n="buildArray">Build an array</h2><p data-i18n="learnHelp">Choose rows and items in each row, then tap squares to count.</p></div></div>
+    <div class="control-row">
+      <label><span data-i18n="rows">Rows</span><input id="factor1" type="number" inputmode="numeric" min="1" max="10" value="3"></label>
+      <span class="times-sign" aria-hidden="true">×</span>
+      <label><span data-i18n="eachRow">In each row</span><input id="factor2" type="number" inputmode="numeric" min="1" max="10" value="4"></label>
+      <button id="buildBtn" class="mmq-btn" type="button"><span aria-hidden="true">✨</span><span data-i18n="build">Build</span></button>
+    </div>
+
+    <div class="concept-strip" aria-live="polite">
+      <div><span class="concept-label" data-i18n="meaning">Meaning</span><strong id="conceptText"></strong></div>
+      <div><span class="concept-label" data-i18n="equation">Equation</span><strong id="equationText"></strong></div>
+      <div><span class="concept-label" data-i18n="addition">Repeated addition</span><strong id="additionText"></strong></div>
+    </div>
+
+    <div class="array-zone">
+      <div class="axis-note row-note"><span aria-hidden="true">↕</span> <span data-i18n="rowGuide">Rows</span></div>
+      <div class="axis-note col-note"><span aria-hidden="true">↔</span> <span data-i18n="colGuide">Items in each row</span></div>
+      <div id="learnGrid" class="array-grid" aria-label="Array grid"></div>
+    </div>
+    <div id="countText" class="count-badge" aria-live="polite"></div>
+  </section>
+
+  <section id="practicePanel" class="panel mmq-card hidden">
+    <section class="mission-board" aria-labelledby="missionTitle">
+      <div class="mission-map" id="missionMap">
+        <div id="buildingLayer" class="building-layer" aria-hidden="true"></div>
+        <img class="city-mascot" src="assets/city_mascot.png" alt="" aria-hidden="true">
+      </div>
+      <div class="mission-copy">
+        <span class="mission-kicker" data-i18n="mission">MISSION</span>
+        <h2 id="missionTitle" data-i18n="missionTitle">Build Array City!</h2>
+        <p data-i18n="missionHelp">Answer 10 multiplication challenges correctly. Every correct answer unlocks one city building.</p>
+        <div class="mission-progress-wrap">
+          <div class="mission-progress-head"><strong id="missionProgressText"></strong><span id="missionStars" aria-hidden="true"></span></div>
+          <div class="mission-progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="missionProgress"><span id="missionProgressFill"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="practice-head">
+      <div><h2 data-i18n="practiceTitle">Connect multiplication to repeated addition</h2><p data-i18n="practiceHelp">Choose the repeated addition that represents the multiplication fact.</p></div>
+      <label class="table-pick"><span data-i18n="table">Times table</span><select id="tableSelect"><option value="any" data-i18n="any">Any</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+    </div>
+
+    <div class="score-row">
+      <span id="scoreText" class="score-pill"></span>
+      <div class="practice-actions">
+        <button id="soundBtn" class="mmq-mini-btn sound-btn" type="button" aria-pressed="true"><span id="soundIcon" aria-hidden="true">🔊</span><span id="soundText">Sound on</span></button>
+        <button id="newQuestionBtn" class="mmq-btn secondary" type="button"><span aria-hidden="true">🎲</span><span data-i18n="newQuestion">New challenge</span></button>
+      </div>
+    </div>
+
+    <div id="practiceLayout" class="practice-layout">
+      <div class="question-card">
+        <div class="question-topline">
+          <div class="question-icon" aria-hidden="true">🤔</div>
+          <button id="hintBtn" class="mmq-btn hint-btn compact-hint-btn" type="button" aria-expanded="false"><span aria-hidden="true">💡</span><span id="hintBtnText" data-i18n="showHint">Show hint</span></button>
+        </div>
+        <h3 id="questionText"></h3>
+        <div id="answerOptions" class="answer-options"></div>
+        <p id="hintPrompt" class="hint-prompt compact-hint-prompt" data-i18n="hintPrompt">Need help? Click the hint button to reveal the array.</p>
+        <div id="countStep" class="count-step hidden">
+          <label for="totalSquares" data-i18n="totalSquaresQuestion">Now count the squares. How many altogether?</label>
+          <div class="count-step-row"><div class="answer-box"><input id="totalSquares" class="square-answer-input" type="number" inputmode="numeric" min="1" max="100" autocomplete="off" placeholder="?" aria-label="Type the total number of squares"><span class="answer-box-label" data-i18n="typeTotal">Type total</span></div><button id="checkTotalBtn" class="mmq-btn green" type="button" data-i18n="checkTotal">Check total</button></div>
+        </div>
+        <div id="feedback" class="feedback compact-feedback" role="status" aria-live="polite"></div>
+      </div>
+      <div id="hintPanel" class="practice-visual hint-panel hidden">
+        <div id="hintArea" class="hint-area" aria-live="polite">
+          <div id="practiceGrid" class="array-grid practice-grid" aria-label="Practice array"></div>
+          <p id="practiceCaption" class="array-caption"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rewardLayer" class="reward-layer" aria-hidden="true"></div>
+<div id="missionComplete" class="mission-modal hidden" role="dialog" aria-modal="true" aria-labelledby="missionCompleteTitle">
+  <div class="mission-modal-card">
+    <img src="assets/mission_badge.png" alt="" aria-hidden="true">
+    <span class="mission-kicker" data-i18n="missionCompleteKicker">MISSION COMPLETE</span>
+    <h2 id="missionCompleteTitle" data-i18n="missionCompleteTitle">Array City is complete!</h2>
+    <p id="missionCompleteStats"></p>
+    <div class="modal-actions"><button id="restartMissionBtn" class="mmq-btn" type="button" data-i18n="restartMission">Build another city</button><a id="modalHomeLink" class="mmq-btn secondary" href="../../START_HERE_EN_GB.html" data-i18n="backHome">Back to MMQ! Home</a></div>
+  </div>
+</div>
+
+<script src="../../shared/mmq-math.js"></script>
+<script src="script.js"></script>
+<script src="../../shared/mmq-year3-fit.js"></script>
+<script src="../../shared/mmq-story.js"></script>
+</body>
+</html>

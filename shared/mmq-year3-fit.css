@@ -1,0 +1,323 @@
+
+/* Year 3 viewport-first layout: no browser zoom or fullscreen required. */
+:root{--fit-cell:28px}
+body.mmq-path,body.mmq-concept,body.mmq-board{margin:0;box-sizing:border-box;padding:8px 12px;background:radial-gradient(ellipse at 0 0,#d9f6ff,transparent 62%),linear-gradient(145deg,#eff4ff,#fff5de)}
+.mmq-path *, .mmq-concept *, .mmq-board *{box-sizing:border-box}
+.mmq-path .wrap,.mmq-concept .app-shell,.mmq-board .page{width:min(1400px,100%);max-width:none;margin:0 auto}
+.mmq-path .mmq-topnav,.mmq-concept .mmq-topnav,.mmq-board .mmq-topnav{margin:0 0 5px;gap:6px}
+.mmq-path .mmq-home,.mmq-concept .mmq-home,.mmq-board .mmq-home{min-height:36px;padding:6px 12px;font-size:15px}
+.mmq-path .hero{padding:10px 16px;margin:0 0 10px;border-radius:20px;background:linear-gradient(120deg,#fff,#dff2ff)}
+.mmq-path .hero h1{font-size:clamp(25px,3vw,39px);line-height:1.12}
+.mmq-path .hero p{font-size:15px;line-height:1.3;margin:4px 0}
+.mmq-path .path{gap:10px}
+.mmq-path .stage{display:block;padding:10px 12px;position:relative;border-radius:20px;min-width:0;border-top:5px solid #4d83df}
+.mmq-path .stage:nth-child(2){border-top-color:#4ab7a5}.mmq-path .stage:nth-child(3){border-top-color:#ed9a45}.mmq-path .stage:nth-child(4){border-top-color:#8978d4}.mmq-path .stage:nth-child(5){border-top-color:#e8685a}
+.mmq-path .stage .num{float:left;width:36px;height:36px;border-radius:12px;margin:0 9px 5px 0;font-size:21px}
+.mmq-path .stage h2{font-size:clamp(18px,1.7vw,24px);margin:0;line-height:1.2;color:#243b68}
+.mmq-path .stage-intro{font-size:14px;line-height:1.25;margin:3px 0 8px}
+.mmq-path .games{clear:both;gap:8px}
+.mmq-path .game-card{display:flex;flex-direction:column;justify-content:space-between;padding:9px;border-radius:16px;min-width:0;background:linear-gradient(150deg,#fff,#f6faff)}
+.mmq-path .game-top{gap:7px;align-items:center}
+.mmq-path .game-thumb,.mmq-path .game-icon{width:45px;height:45px;flex-shrink:0}
+.mmq-path .game-card h3{font-size:17px;line-height:1.2}
+.mmq-path .game-card p{font-size:13px;line-height:1.25}
+.mmq-path .actions{display:flex;margin:8px 0 3px}
+.mmq-path .actions .mmq-btn{width:100%;min-height:44px;line-height:1.2;font-size:15px;padding:7px 9px;border-radius:12px;text-align:center;white-space:normal}
+.mmq-path .song video{margin:6px 0 0;max-height:clamp(95px,16vh,180px);object-fit:contain}
+.mmq-path .challenge-stage .challenge-art{min-height:70px;height:70px;padding:8px 4px}
+.mmq-path .challenge-art img{width:60px;height:60px}
+.mmq-path .challenge-badge{font-size:9px;padding:3px 6px;top:4px;left:4px}
+.mmq-path .challenge-copy{padding:5px 2px 0}
+.mmq-path .challenge-copy h3{font-size:18px;margin:0 0 3px}
+.mmq-path .challenge-copy p{font-size:13px;line-height:1.25}
+.mmq-path .challenge-stage .challenge-cta{min-height:44px;font-size:15px}
+.mmq-path .teacher{margin:8px 0;padding:8px 12px}
+.mmq-path .teacher summary{font-size:14px}
+@media(min-width:1000px){.mmq-path .path{grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}.mmq-path .stage{grid-column:span 2}.mmq-path .stage:nth-child(4){grid-column:span 2}.mmq-path .stage:nth-child(5){grid-column:span 4}.mmq-path .stage:nth-child(2) .games,.mmq-path .stage:nth-child(3) .games{grid-template-columns:1fr}.mmq-path .stage:nth-child(2) .game-card,.mmq-path .stage:nth-child(3) .game-card{display:grid;grid-template-columns:minmax(0,1fr) 105px;align-items:center;gap:4px}.mmq-path .stage:nth-child(2) .actions,.mmq-path .stage:nth-child(3) .actions{margin:0}.mmq-path .stage:nth-child(5) .challenge-card{display:grid;grid-template-columns:82px minmax(0,1fr);gap:5px;align-items:center}.mmq-path .stage:nth-child(5) .actions{grid-column:1/-1}}
+@media(min-width:720px) and (max-width:999px){.mmq-path .path{grid-template-columns:1fr 1fr}.mmq-path .stage:nth-child(5){grid-column:1/-1}}
+/* Cognitive-support screens. The 10x10 grid is sized to the real available height. */
+.mmq-concept .hero{padding:6px 12px!important;gap:10px!important;min-height:0;flex-wrap:nowrap}
+.mmq-concept .hero-art{width:52px!important;height:52px!important;flex-shrink:0}
+.mmq-concept .hero h1{font-size:clamp(24px,2.8vw,34px)!important;line-height:1.1;margin:0}
+.mmq-concept .hero p{font-size:14px!important;line-height:1.2}
+.mmq-concept .hero .mmq-pill{font-size:11px;padding:2px 7px}
+.mmq-concept .mode-tabs{margin:6px 0;gap:8px}
+.mmq-concept .mode-tab{min-height:42px;padding:7px 15px;font-size:17px}
+.mmq-concept .panel{padding:10px 12px!important;border-radius:20px;min-width:0}
+.mmq-concept .panel h2{font-size:22px!important;line-height:1.15}
+.mmq-concept .panel p{line-height:1.25}
+.mmq-concept .panel-head p,.mmq-concept .practice-head p,.mmq-concept .learn-head p{font-size:14px!important;margin:3px 0}
+.mmq-concept .controls,.mmq-concept .control-row{margin:6px 0;gap:8px}
+.mmq-concept .controls input,.mmq-concept .control-row input{height:44px;min-height:44px}
+.mmq-concept .mmq-btn{min-height:42px;padding:7px 12px;font-size:16px;line-height:1.2}
+.mmq-concept .concept-strip{margin:6px 0;gap:7px}
+.mmq-concept .concept-strip>div{padding:6px 9px;min-height:0}
+.mmq-concept .concept-strip strong{font-size:clamp(14px,1.7vw,20px);overflow-wrap:anywhere}
+.mmq-concept .array-zone{min-height:0;padding:25px 10px 8px;background:linear-gradient(145deg,#e9f7ff,#fff)}
+.mmq-concept .array-grid,.mmq-concept .chair-grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;width:min(100%,calc(var(--cols) * (var(--fit-cell) + 3px)));max-width:none;padding:0}
+.mmq-concept .array-cell,.mmq-concept .chair-cell{min-width:0;min-height:0;border-radius:6px;aspect-ratio:1}
+.mmq-concept .count-badge{margin:5px auto 0;padding:5px 10px;font-size:15px}
+.mmq-concept .learn-room,.mmq-concept .practice-room{min-height:0;padding:8px;overflow:visible}
+.mmq-concept .learn-chair{max-width:48px;max-height:48px;object-fit:contain}
+.mmq-concept .statement{margin:5px 0;padding:6px 10px;font-size:18px}
+.mmq-concept .hud{gap:6px}.mmq-concept .hud>div{padding:4px 8px;min-width:0}.mmq-concept .hud strong{font-size:22px}
+.mmq-concept .practice-layout{gap:8px}
+.mmq-concept .practice-head{margin:4px 0!important}
+.mmq-concept .challenge-bar{margin:4px 0;padding:5px 9px}
+.mmq-concept .side-card{padding:8px;gap:6px}
+.mmq-concept .teacher-coach{max-height:54px;max-width:54px;object-fit:contain}
+.mmq-concept .coach{font-size:14px;margin:0}
+.mmq-concept .drag-select-hint{font-size:14px;padding:4px 8px}
+.mmq-concept .count-answer-card{padding:6px;margin:0}
+.mmq-concept .side-actions{gap:6px}
+.mmq-concept .feedback{margin:4px 0;padding:5px;min-height:0}
+.mmq-concept .feedback:empty{display:none}
+.mmq-concept .comic-mission-exact{position:static;padding:5px;margin:0 0 5px}
+.mmq-concept .mission-banner-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;align-items:center}
+.mmq-concept .comic-banner-exact{height:70px;width:100%;object-fit:contain;object-position:center;border-radius:12px}
+.mmq-concept .mission-progress-live{position:static;width:100%;height:auto;grid-template-columns:1fr;padding:5px 8px;gap:3px;margin:0;border-radius:12px}
+.mmq-concept .mission-progress-live strong{font-size:15px;white-space:normal}
+.mmq-concept .mission-progress-live-bar{height:10px!important}
+.mmq-concept .mission-stars-live{max-width:230px}
+.mmq-concept .mission-stars-live .progress-star{font-size:13px!important;max-height:24px}
+body.mmq-concept.practice-active #practicePanel .mission-board{grid-template-columns:minmax(130px,.55fr) minmax(0,1.45fr);gap:6px;padding:6px;margin:0 0 5px}
+body.mmq-concept.practice-active #practicePanel .mission-map{height:clamp(70px,15vh,110px);min-height:0}
+body.mmq-concept.practice-active #practicePanel .mission-copy{padding:2px 6px;gap:2px}
+body.mmq-concept.practice-active #practicePanel .mission-copy h2{font-size:19px;line-height:1.15;margin:0}
+body.mmq-concept.practice-active #practicePanel .mission-copy p{font-size:13px;line-height:1.2;margin:0}
+body.mmq-concept.practice-active #practicePanel .practice-layout.hint-open{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+body.mmq-concept.practice-active #practicePanel .question-card{padding:8px 12px}
+body.mmq-concept.practice-active #practicePanel .question-card h3{font-size:clamp(26px,3vw,38px);margin:2px 0 5px}
+body.mmq-concept.practice-active #practicePanel .answer-options{grid-template-columns:1fr 1fr;gap:6px}
+body.mmq-concept.practice-active #practicePanel .repeated-addition-option{min-height:46px;font-size:clamp(15px,1.6vw,20px);padding:6px}
+body.mmq-concept.practice-active #practicePanel .count-step{padding:5px 8px;margin:4px 0}
+body.mmq-concept.practice-active #practicePanel .square-answer-input{height:44px;min-height:44px;width:52px;min-width:52px}
+.mmq-concept .success-reference-art{max-height:calc(100dvh - 104px);object-fit:contain}
+.mmq-concept .mission-modal-card{max-height:96dvh;overflow:auto}
+.mmq-concept .mission-modal-card>img{max-height:24dvh;object-fit:contain}
+@media(min-width:820px){
+.mmq-concept .practice-layout{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr)}
+.mmq-concept .practice-grid.chair-grid{grid-template-columns:repeat(10,minmax(0,1fr));width:min(100%,calc(10 * (var(--fit-cell) + 3px)))}
+.mmq-concept .side-actions{display:flex;flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:819px){.mmq-concept .practice-layout,.mmq-concept.practice-active #practicePanel .practice-layout.hint-open{grid-template-columns:1fr!important}.mmq-concept .hero p{display:none}.mmq-concept .mission-banner-wrap{grid-template-columns:1fr}.mmq-concept .comic-banner-exact{max-height:65px}.mmq-concept .concept-strip{grid-template-columns:1fr 1fr}.mmq-concept .concept-strip>div:last-child{grid-column:1/-1}}
+/* Two-player board: size both boards using the viewport, not page width. */
+.mmq-board[data-page="game"] .brand{padding:5px 12px;margin:0 0 5px;min-height:0}
+.mmq-board[data-page="game"] .brand-icon{font-size:25px;width:42px;height:42px}
+.mmq-board[data-page="game"] .brand h1{font-size:27px;line-height:1.1;margin:0}
+.mmq-board[data-page="game"] .brand .subtitle{font-size:14px;margin:0}
+.mmq-board[data-page="game"] .game-card{padding:9px}
+.mmq-board[data-page="game"] .game-header{padding:4px 8px;gap:8px}
+.mmq-board[data-page="game"] .question{font-size:clamp(23px,3vw,40px);line-height:1.15}
+.mmq-board[data-page="game"] .timer-box{min-height:0;padding:5px 12px;font-size:26px}
+.mmq-board[data-page="game"] .players{gap:10px;margin:6px 0}
+.mmq-board[data-page="game"] .player-panel{padding:7px}
+.mmq-board[data-page="game"] .player-top{margin:0 0 4px}
+.mmq-board[data-page="game"] .board{width:min(100%,calc(5 * (var(--fit-cell) + 4px)));margin:auto;gap:4px}
+.mmq-board[data-page="game"] .cell{font-size:clamp(17px,2.5vw,30px);border-radius:10px;background:linear-gradient(#fff,#eef7ff);box-shadow:0 2px 0 #d3e1f0}
+.mmq-board[data-page="game"] .cell.selected{background:linear-gradient(#e8fff1,#abebca);border-color:#56ae80}
+.mmq-board[data-page="game"] .turn-message{margin:5px 0;font-size:16px}
+.mmq-board[data-page="game"] .footer-actions{margin:5px 0;gap:7px}
+.mmq-board[data-page="game"] .footer-actions .mmq-btn{min-height:44px;padding:7px 14px;font-size:16px}
+@media(max-width:760px){.mmq-board[data-page="game"] .players{grid-template-columns:1fr}.mmq-board[data-page="game"].board-playing .player-panel:not(.active) .board{display:none}}
+/* Ready screens and arcade controls: no manual screen-adjustment instruction. */
+body[data-arcade-game].mmq-playing #gameScreen.active{width:min(1360px,100%)}
+body[data-arcade-game] .ready-panel{max-height:100%;max-width:96%;overflow:auto}
+body[data-arcade-game] .ready-dialog{max-height:96dvh;overflow:auto}
+body[data-arcade-game] #startNowBtn,body[data-arcade-game] #playStartBtn{min-height:52px;font-size:clamp(18px,2.4vw,25px)}
+body[data-arcade-game].mmq-playing #gameScreen #endBtn{min-width:120px;font-size:17px}
+body[data-arcade-game].mmq-playing #gameScreen .game-hud{padding:6px;gap:7px}
+@media(max-height:650px){body[data-arcade-game] .ready-panel .ready-mascot{max-height:75px;max-width:75px}body[data-arcade-game] .ready-dialog .ready-pop-art{max-height:100px}body[data-arcade-game] .ready-dialog .ready-pop-art img{max-height:80px}body[data-arcade-game] .ready-copy h2,body[data-arcade-game] .ready-content h2{font-size:clamp(22px,3vw,32px);margin:4px 0}body[data-arcade-game] .ready-copy p,body[data-arcade-game] .ready-content p{font-size:15px;line-height:1.25;margin:4px 0}}
+@media(max-width:650px){body[data-arcade-game].mmq-playing #gameScreen #endBtn{min-width:105px;font-size:15px}}
+
+@media(min-width:820px){
+.mmq-concept .mmq-topnav .mmq-mini-btn{min-height:34px;padding:4px 9px;font-size:14px}
+.mmq-concept .hero{padding:4px 10px!important;min-height:0!important}
+.mmq-concept .hero .mmq-pill,.mmq-concept .hero p{display:none}
+.mmq-concept .hero-art{height:40px!important;width:40px!important}
+.mmq-concept .hero h1{font-size:27px!important}
+.mmq-concept .mode-tabs{margin:4px 0}
+.mmq-concept .mode-tab{min-height:36px;padding:4px 8px}
+.mmq-concept #learnPanel:not(.hidden):has(.array-zone){display:grid;grid-template-columns:minmax(285px,.8fr) minmax(0,1.2fr);grid-template-areas:"head area" "controls area" "concept area" "count area";align-items:center;gap:6px}
+.mmq-concept #learnPanel .panel-head{grid-area:head}.mmq-concept #learnPanel .control-row{grid-area:controls}.mmq-concept #learnPanel .concept-strip{grid-area:concept;grid-template-columns:1fr}.mmq-concept #learnPanel .array-zone{grid-area:area;align-self:stretch}.mmq-concept #learnPanel #countText{grid-area:count}
+.mmq-concept #learnPanel .control-row label{font-size:14px;gap:2px}.mmq-concept #learnPanel .control-row input{width:75px;font-size:18px;padding:4px}
+.mmq-concept #learnPanel .concept-strip>div{gap:2px;padding:4px 8px}.mmq-concept #learnPanel .concept-label{font-size:13px}
+body.mmq-concept.practice-active #practicePanel .mission-board{min-height:0!important;grid-template-columns:150px minmax(0,1fr);height:auto;gap:6px}
+body.mmq-concept.practice-active #practicePanel .mission-map{height:65px;min-height:0!important}
+body.mmq-concept.practice-active #practicePanel .mission-copy{padding:0 4px!important}
+body.mmq-concept.practice-active #practicePanel .mission-copy p{display:none}
+body.mmq-concept.practice-active #practicePanel .mission-copy h2{font-size:18px!important}
+body.mmq-concept.practice-active #practicePanel .mission-copy .mission-progress{margin:2px 0}
+body.mmq-concept.practice-active #practicePanel .practice-head p{display:none}
+body.mmq-concept.practice-active #practicePanel .practice-head{align-items:center;margin:2px 0!important}
+body.mmq-concept.practice-active #practicePanel .practice-head h2{font-size:20px}
+body.mmq-concept.practice-active #practicePanel .practice-head .table-pick{display:flex;flex-direction:row;align-items:center}
+body.mmq-concept.practice-active #practicePanel .score-row{margin:3px 0!important}
+body.mmq-concept.practice-active #practicePanel .question-card{min-height:0!important}
+body.mmq-concept.practice-active #practicePanel .question-topline{height:36px}
+body.mmq-concept.practice-active #practicePanel .hint-panel{align-self:start}
+.mmq-concept #practicePanel .comic-mission-exact{margin-bottom:4px!important}
+.mmq-concept #practicePanel .comic-banner-exact{height:52px}
+.mmq-concept #practicePanel .mission-progress-live{grid-template-columns:1fr 1fr;gap:4px}
+.mmq-concept #practicePanel .mission-stars-live{grid-column:1/-1;max-width:200px}
+.mmq-concept #practicePanel .practice-head:has(+.challenge-bar) p{display:none}
+.mmq-concept #practicePanel .practice-head:has(+.challenge-bar) .table-pick{display:flex;flex-direction:row;align-items:center}
+.mmq-concept #practicePanel .practice-head:has(+.challenge-bar) select{min-height:38px;padding:4px}
+.mmq-concept #practicePanel .side-card{display:grid;grid-template-columns:1fr;align-content:start;min-height:0;gap:5px}
+.mmq-concept #practicePanel .teacher-coach{display:none}
+.mmq-concept #practicePanel .side-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.mmq-concept #practicePanel .side-actions #checkBtn{grid-column:1/-1}
+.mmq-concept #practicePanel .side-actions .mmq-btn{padding:6px 8px;min-height:42px}
+.mmq-concept #practicePanel .count-answer-card label{font-size:16px;margin:0 0 4px}
+.mmq-concept #practicePanel .practice-room{align-content:start;min-height:0!important}
+.mmq-board[data-page="game"] .brand-icon{display:none}
+.mmq-board[data-page="game"] .brand{padding:4px 10px!important}
+.mmq-board[data-page="game"] .brand h1{font-size:24px!important}
+.mmq-board[data-page="game"] .brand .subtitle{font-size:13px}
+.mmq-board[data-page="game"] .game-header .question{padding:5px 9px;font-size:30px}
+.mmq-board[data-page="game"] .game-header .timer-box{padding:5px 9px;min-height:0}
+.mmq-board[data-page="game"] .player-panel{min-height:0!important}
+.mmq-board[data-page="game"] .player-top{padding:0!important;margin:0 0 4px!important}
+.mmq-board[data-page="game"] .player-name{font-size:19px}
+.mmq-board[data-page="game"] .player-panel .score{min-width:0;min-height:0;padding:4px 10px;font-size:21px}
+.mmq-board[data-page="game"] .turn-message{min-height:0;margin:3px 0;padding:3px;font-size:15px}
+.mmq-board[data-page="game"] .footer-actions .mmq-btn{min-height:40px}
+}
+@media(min-width:1000px){
+.mmq-path .hero .mmq-pill{display:none}.mmq-path .hero h1{font-size:32px}
+.mmq-path .hero p{font-size:14px}
+.mmq-path .stage-intro{font-size:13px}
+.mmq-path .stage:nth-child(2) .game-card,.mmq-path .stage:nth-child(3) .game-card{grid-template-columns:1fr;gap:4px;padding:6px}
+.mmq-path .stage:nth-child(2) .game-card p,.mmq-path .stage:nth-child(3) .game-card p{display:none}
+.mmq-path .stage:nth-child(2) .game-thumb,.mmq-path .stage:nth-child(3) .game-thumb{width:38px;height:38px}
+.mmq-path .stage:nth-child(2) .actions .mmq-btn,.mmq-path .stage:nth-child(3) .actions .mmq-btn{min-height:40px}
+.mmq-path .song .game-card p{display:none}
+.mmq-path .song video{max-height:110px}
+.mmq-path .stage:nth-child(5) .challenge-art{height:58px;min-height:58px}.mmq-path .challenge-art img{height:48px;width:48px}
+.mmq-path .stage:nth-child(5) .challenge-copy p{display:none}
+}
+
+/* Laptop browser chrome can leave only 600 pixels of content height. */
+@media(min-width:820px) and (max-height:800px){
+  body.mmq-concept,body.mmq-board{padding:5px 10px}
+  .mmq-concept .app-shell{display:grid;grid-template-columns:1fr minmax(260px,.65fr);align-items:center;gap:4px}
+  .mmq-concept .app-shell>.mmq-topnav{grid-column:1/-1;margin:0}
+  .mmq-concept .app-shell>.hero{grid-column:1;padding:3px 8px!important}
+  .mmq-concept .app-shell>.mode-tabs{grid-column:2;margin:0}
+  .mmq-concept .app-shell>.panel{grid-column:1/-1}
+  .mmq-concept .hero .hud{margin-left:auto}
+  .mmq-concept .hero .hud>div{font-size:13px;line-height:1.15}
+  .mmq-concept .hero .hud strong{font-size:17px}
+  .mmq-concept .hero h1{font-size:25px!important}
+  .mmq-concept .panel{padding:8px 10px!important}
+  .mmq-concept .practice-head .table-pick select{min-height:36px!important;height:36px;padding:4px 8px!important}
+  .mmq-concept #practicePanel .practice-head .table-pick{font-size:14px;gap:6px}
+  .mmq-concept #practicePanel .count-answer-row{gap:4px}
+  .mmq-concept #practicePanel .count-answer-row input{max-height:42px;min-height:42px}
+  .mmq-concept #practicePanel .count-answer-row>span{font-size:15px}
+  .mmq-concept #practicePanel .coach{max-width:none;font-size:14px;line-height:1.25}
+  .mmq-concept #practicePanel .counter{padding:4px 8px}
+  .mmq-concept #practicePanel .side-card .mmq-btn{min-height:40px;font-size:15px}
+  .mmq-concept #practicePanel .drag-select-hint{font-size:13px}
+  .mmq-concept #practicePanel .count-answer-card{padding:5px}
+  body.mmq-concept.practice-active #practicePanel .question-card .count-step{margin-top:4px}
+  body.mmq-concept.practice-active #practicePanel .count-step-row{gap:6px}
+  body.mmq-concept.practice-active #practicePanel .count-step label{margin:2px 0;font-size:14px}
+  body.mmq-concept.practice-active #practicePanel .answer-box{padding:3px;gap:3px}
+  body.mmq-concept.practice-active #practicePanel .mission-copy{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2px 6px}
+  body.mmq-concept.practice-active #practicePanel .mission-copy h2{grid-column:1/-1}
+  body.mmq-concept.practice-active #practicePanel .mission-copy .mission-kicker{display:none}
+  body.mmq-concept.practice-active #practicePanel .mission-copy .mission-status{margin:0}
+  .mmq-board[data-page="game"] .page{display:grid;grid-template-columns:180px 1fr;gap:5px;align-items:center}
+  .mmq-board[data-page="game"] .page>.mmq-topnav{grid-column:1;margin:0}
+  .mmq-board[data-page="game"] .page>.brand{grid-column:2;margin:0;min-height:0;padding:4px 8px!important;gap:6px}
+  .mmq-board[data-page="game"] .brand .lang-switch select{min-height:32px;padding:3px 6px;font-size:14px}
+  .mmq-board[data-page="game"] .brand .lang-switch label{font-size:13px}
+  .mmq-board[data-page="game"] .brand h1{font-size:23px!important}
+  .mmq-board[data-page="game"] .game-card{grid-column:1/-1;padding:7px!important}
+  .mmq-board[data-page="game"] .game-header{display:grid;grid-template-columns:1fr auto;gap:5px;padding:0}
+  .mmq-board[data-page="game"] .game-header .question{min-height:0!important;font-size:27px;padding:4px 9px!important}
+  .mmq-board[data-page="game"] .game-header .timer-box{min-height:0!important;font-size:24px!important;padding:4px 12px!important}
+  .mmq-board[data-page="game"] .players{grid-template-columns:1fr 1fr;align-items:start}
+  .mmq-board[data-page="game"] .player-panel{display:grid;grid-template-columns:1fr;gap:3px;align-content:start}
+  .mmq-board[data-page="game"] .player-top{display:flex;align-items:center;min-height:0!important}
+  .mmq-board[data-page="game"] .player-panel .lines{font-size:13px;line-height:1.2}
+  .mmq-board[data-page="game"] .board{width:min(100%,calc((100dvh - 255px) * .94),420px);max-width:none;gap:4px}
+  .mmq-board[data-page="game"] .cell{min-height:0!important;height:auto!important;padding:0!important;aspect-ratio:1}
+  .mmq-board[data-page="game"] .turn-message{min-height:0!important;margin:3px 0}
+  .mmq-board[data-page="game"] .footer-actions .mmq-btn{min-height:38px!important;padding:6px 12px!important}
+  .mmq-board[data-page="game"] .footer-actions{margin:3px 0!important}
+}
+@media(min-width:1000px) and (max-height:800px){
+  .mmq-path .hero{margin:0 0 7px;padding:6px 12px}
+  .mmq-path .hero h1{font-size:28px;line-height:1.05}
+  .mmq-path .hero p{margin:3px 0;font-size:13px}
+  .mmq-path .path{gap:8px}
+  .mmq-path .stage{padding:7px 9px}
+  .mmq-path .stage:nth-child(2) .games,.mmq-path .stage:nth-child(3) .games{grid-template-columns:1fr 1fr}
+  .mmq-path .stage:nth-child(2) .game-card,.mmq-path .stage:nth-child(3) .game-card{display:flex;gap:3px;flex-direction:column}
+  .mmq-path .stage:nth-child(2) .game-top,.mmq-path .stage:nth-child(3) .game-top{flex-direction:column;align-items:center;text-align:center}
+  .mmq-path .stage:nth-child(2) .game-card h3,.mmq-path .stage:nth-child(3) .game-card h3{font-size:16px}
+  .mmq-path .game-card{padding:6px}
+  .mmq-path .game-card .actions .mmq-btn{font-size:14px;min-height:40px}
+  .mmq-path .stage:nth-child(1) .song video{max-height:100px;margin-top:4px}
+  .mmq-path .stage:nth-child(1) .song .actions{margin:3px 0}
+  .mmq-path .stage:nth-child(4) .game-card p{display:none}
+  .mmq-path .stage:nth-child(5) .challenge-card{padding:5px}
+  .mmq-path .stage:nth-child(5) .challenge-copy{padding:3px 1px}
+  .mmq-path .stage:nth-child(5) .challenge-cta{margin:0;min-height:40px}
+}
+
+@media(min-width:820px) and (max-height:800px){
+ .mmq-board[data-page="game"] .board{width:min(100%,calc(100dvh - 340px),420px)}
+ .mmq-board[data-page="game"] .player-panel{padding:5px}
+ .mmq-board[data-page="game"] .game-header .question{line-height:1.05}
+}
+@media(min-width:1000px) and (max-height:800px){
+ .mmq-path .hero{padding:5px 10px;margin:0 0 5px}
+ .mmq-path .stage{padding:5px 7px}
+ .mmq-path .stage .num{width:30px;height:30px;font-size:18px}
+ .mmq-path .stage-intro{margin:2px 0 5px}
+ .mmq-path .stage:nth-child(1) .song video{max-height:85px}
+ .mmq-path .stage:nth-child(2) .game-thumb,.mmq-path .stage:nth-child(3) .game-thumb{width:34px;height:34px}
+ .mmq-path .teacher{margin:6px 0;padding:5px 9px}
+}
+
+.mmq-path .challenge-art{isolation:isolate}
+@media(min-width:1000px) and (max-height:800px){
+ .mmq-path .challenge-art .challenge-badge{display:none}
+ .mmq-path .stage:nth-child(2) .game-card,.mmq-path .stage:nth-child(3) .game-card{align-items:stretch}
+ .mmq-path .stage:nth-child(2) .actions,.mmq-path .stage:nth-child(3) .actions{width:100%}
+ .mmq-path .stage:nth-child(2) .actions .mmq-btn,.mmq-path .stage:nth-child(3) .actions .mmq-btn{width:100%}
+}
+.mmq-concept .array-cell{background:linear-gradient(145deg,#f4faff,#d7ebff);box-shadow:inset 0 -2px 0 #bad6ef}
+.mmq-concept .array-cell.selected{background:linear-gradient(145deg,#d6ffed,#70d2ad);border-color:#38a87e}
+.mmq-concept .chair-cell.occupied{background:linear-gradient(145deg,#fff5cd,#e0f6ff);border-color:#68aee7}
+.mmq-concept .mode-tab.active{background:linear-gradient(145deg,#3978d9,#6256c4)}
+.mmq-board[data-page="game"] .player-panel.active{border:3px solid #5388e4;background:linear-gradient(145deg,#fff,#edf5ff);box-shadow:0 0 0 3px #bed9fa}
+.mmq-board[data-page="game"] .player-panel.active .player-name{color:#174c9b}
+.mmq-board[data-page="game"] .cell.line{box-shadow:inset 0 0 0 3px #ffcd44;background:#fff2ba}
+body[data-arcade-game="popubbles"] .answer-bubble{border-radius:50%}
+body[data-arcade-game="popubbles"] .answer-bubble .bubble-art{border-radius:50%}
+
+/* Android board fitting; keep the active board visible and the controls reachable. */
+@media(max-width:760px){
+ .mmq-board[data-page="game"]{padding:5px}
+ .mmq-board[data-page="game"] .brand{padding:4px 6px}
+ .mmq-board[data-page="game"] .brand-icon{display:none}
+ .mmq-board[data-page="game"] .brand h1{font-size:20px}
+ .mmq-board[data-page="game"] .brand .subtitle{font-size:12px}
+ .mmq-board[data-page="game"] .game-card{padding:5px}
+ .mmq-board[data-page="game"] .player-panel{min-height:0!important;padding:5px}
+ .mmq-board[data-page="game"] .board{width:min(100%,calc(max(185px,100dvh - 365px)),330px)}
+ .mmq-board[data-page="game"] .cell{min-height:0!important;height:auto!important;aspect-ratio:1;padding:0!important}
+ .mmq-board[data-page="game"] .footer-actions .mmq-btn{min-height:42px;font-size:14px;padding:5px 9px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .mmq-board[data-page="game"] .players{grid-template-columns:1fr 1fr;gap:4px}
+ .mmq-board[data-page="game"] .board{width:min(100%,calc(max(145px,100dvh - 205px)),270px)}
+ .mmq-board[data-page="game"] .player-panel{min-height:0!important;padding:4px}
+ .mmq-board[data-page="game"] .player-top{padding:0!important}
+ .mmq-board[data-page="game"] .cell{height:auto!important;min-height:0!important;padding:0!important;aspect-ratio:1;font-size:16px}
+ .mmq-board[data-page="game"] .footer-actions .mmq-btn{min-height:34px!important;font-size:13px;padding:3px 8px}
+}

@@ -1,0 +1,74 @@
+/* MMQ responsive arcade layer — deliberately loaded after each original stylesheet. */
+body.mmq-playing{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:clamp(4px,1vw,12px);background:radial-gradient(ellipse at 15% 0%,#d4faff,transparent 65%),linear-gradient(145deg,#dceaff,#f5e7ff);}
+.mmq-playing .app-shell{width:min(1300px,100%);height:100%;display:flex;flex-direction:column;min-height:0;}
+.mmq-playing .mmq-topnav{flex:0 0 auto;margin:0 0 5px;padding:0;flex-wrap:nowrap;justify-content:space-between;gap:5px;}
+.mmq-playing .mmq-topnav .mmq-home,.mmq-playing .mmq-topnav button{width:auto;min-width:0;min-height:32px;padding:4px 10px;font-size:clamp(12px,2vw,16px);border-radius:12px;line-height:1.2;box-shadow:0 3px 0 #a2b5da;}
+.mmq-playing .mmq-topnav .home-icon{display:none;}
+.mmq-playing .lang-row{gap:5px;}
+.mmq-playing #gameScreen.active{display:flex;flex-direction:column;flex:1;min-height:0;gap:5px;}
+.mmq-playing #gameScreen .game-hud{display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;width:100%;max-width:none;margin:0;padding:5px;gap:5px;border-radius:17px;background:linear-gradient(130deg,#fff,#eaf1ff);border:2px solid #a7c5ed;box-shadow:0 4px 12px #5277af22;}
+.mmq-playing #gameScreen .question-wrap{flex:0 1 auto;min-width:0;padding:5px 10px;text-align:center;border-radius:12px;background:linear-gradient(140deg,#254e98,#6957c9);border:0;color:#fff;}
+.mmq-playing #gameScreen .question-wrap span{font-size:10px;line-height:1.1;color:#e0f0ff;letter-spacing:0;}
+.mmq-playing #gameScreen .question-wrap strong{font-size:clamp(22px,4vw,48px);line-height:1.13;color:white;text-shadow:none;white-space:nowrap;}
+.mmq-playing #gameScreen .stats{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:auto;gap:4px;margin:0;}
+.mmq-playing #gameScreen .hud-card{position:relative;min-width:0;min-height:0;width:auto;display:flex;flex-direction:column;gap:1px;padding:4px;border-width:1px;border-radius:10px;box-shadow:none;text-align:center;justify-content:center;line-height:1.1;}
+.mmq-playing #gameScreen .hud-card img,.mmq-playing #gameScreen .hud-card .hud-symbol{display:none;}
+.mmq-playing #gameScreen .hud-card span:not(.hud-symbol){font-size:clamp(10px,1.4vw,14px);line-height:1.1;letter-spacing:0;text-transform:none;}
+.mmq-playing #gameScreen .hud-card strong{font-size:clamp(17px,2.8vw,30px);margin:0;width:auto;height:auto;min-width:0;flex:0 0 auto;line-height:1.1;background:none;border:0;box-shadow:none;}
+.mmq-playing #gameScreen .speed-hud strong{font-size:clamp(12px,1.8vw,20px);}
+.mmq-playing #gameScreen .hud-score::after{display:none;}
+.mmq-playing #gameScreen .end-btn{flex:0 0 auto;min-width:0;min-height:36px;padding:5px 7px;font-size:12px;border-radius:10px;margin:0;max-width:90px;}
+.mmq-playing #gameScreen .end-btn img{display:none;}
+.mmq-playing #gameScreen .progress-track{flex:0 0 6px;height:6px;margin:0 2px;border:0;}
+.mmq-playing #gameScreen .play-card{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:5px;gap:4px;border-radius:18px;}
+.mmq-playing #gameScreen #feedback{height:clamp(24px,5vh,38px);min-height:0;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,2vw,18px);line-height:1.15;margin:0;padding:1px 3px;overflow:hidden;background:#fff9;border:0;box-shadow:none;}
+.mmq-playing #feedback img{height:22px;width:22px;object-fit:contain;}
+.mmq-playing #gameScreen .bubble-field,.mmq-playing #gameScreen .catch-field{flex:1;min-height:0;height:auto;width:100%;margin:0;border-radius:14px;border:2px solid #76b9e7;touch-action:none;overflow:hidden;}
+.mmq-playing #gameScreen .bubble-field{background-image:radial-gradient(ellipse at 20% 0%,#fff7,transparent 60%),linear-gradient(165deg,#54c8f277,#a3f8e966),url('../games/popubbles/sky.png');background-size:cover;background-position:center;}
+.mmq-playing .bubble-mover{min-width:0;min-height:0;}
+.mmq-playing .answer-number{font-size:clamp(20px,4vw,42px);color:#12385a;text-shadow:0 2px 1px white,1px 0 white,-1px 0 white;}
+.mmq-playing #gameScreen .falling-apple,.mmq-playing #gameScreen .basket{width:clamp(46px,min(23vw,19dvh),128px);height:clamp(46px,min(23vw,19dvh),128px);}
+.mmq-playing #gameScreen .apple-answer{font-size:clamp(17px,3.5vw,32px);min-width:0;}
+.mmq-playing #gameScreen .basket{pointer-events:none;}
+.mmq-playing #gameScreen .touch-help{font-size:11px;line-height:1.1;margin:0;text-align:center;}
+.mmq-playing #gameScreen .touch-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:0 0 auto;margin:0;}
+.mmq-playing #gameScreen .touch-controls button{height:42px;min-height:42px;padding:0;font-size:24px;border-radius:11px;touch-action:none;box-shadow:0 2px 0 #8bb8df;}
+.mmq-playing #boostBtn{background:linear-gradient(#fff6b6,#ffc950);color:#754900;border-color:#e7b332;}
+.mmq-playing #gameScreen .feedback-overlay img{max-height:50px;max-width:50px;}
+.mmq-playing #gameScreen .feedback-overlay strong{font-size:clamp(14px,2vw,20px);}
+@media(max-width:650px){.mmq-playing #gameScreen .game-hud{flex-wrap:wrap;}.mmq-playing #gameScreen .question-wrap{flex:1 1 65%;}.mmq-playing #gameScreen .stats{order:3;flex:1 1 100%;}.mmq-playing #gameScreen .end-btn{margin-left:auto;}.mmq-playing .answer-number{font-size:clamp(19px,6vw,34px);}}
+@media(max-height:500px) and (orientation:landscape){.mmq-playing #gameScreen .game-hud{flex-wrap:nowrap;}.mmq-playing #gameScreen .question-wrap{flex:0 1 auto;}.mmq-playing #gameScreen .stats{order:0;flex:1;}.mmq-playing #gameScreen .touch-help{display:none;}.mmq-playing #gameScreen .touch-controls button{height:34px;min-height:34px;}.mmq-playing #gameScreen #feedback{height:23px;}.mmq-playing #gameScreen .question-wrap strong{font-size:24px;}}
+@media(prefers-reduced-motion:reduce){.mmq-playing .bubble-field{animation:none!important;}}
+/* Final visual polish: use laptop width, strong numbers and a subtle scene. */
+.mmq-playing #gameScreen.active{width:min(1100px,100%);max-width:none;align-self:center;}
+.mmq-playing #gameScreen .hud-card span,.mmq-playing #gameScreen .hud-card strong{align-self:center;}
+.mmq-playing #gameScreen .catch-field{background:#a9eaff url('../games/catch-me/assets/orchard-scene.svg') center bottom/100% 100% no-repeat;}
+.mmq-playing #gameScreen .question-wrap strong{font-size:clamp(26px,4vw,48px);}
+@media(max-width:650px) and (orientation:portrait){.mmq-playing #gameScreen .question-wrap strong{font-size:clamp(29px,8vw,38px);}}
+@media(max-height:500px) and (orientation:landscape){.mmq-playing #gameScreen .question-wrap strong{font-size:24px;}}
+
+/* Large, child-friendly End Game target on both arcade games. */
+.mmq-playing #gameScreen #endBtn {
+  box-sizing:border-box;min-width:132px;max-width:none;min-height:50px;
+  padding:10px 15px;font-size:17px;font-weight:900;line-height:1.2;
+  border:2px solid #d16b47;border-radius:14px;
+  color:#8e301d;background:linear-gradient(180deg,#fff4ce,#ffc593);
+  box-shadow:0 3px 0 #c17853;white-space:nowrap;justify-content:center;
+  align-items:center;touch-action:manipulation;
+}
+.mmq-playing #gameScreen #endBtn:disabled {
+  opacity:.58;box-shadow:none;cursor:not-allowed;
+}
+.mmq-playing #gameScreen #endBtn:not(:disabled):active {
+  transform:translateY(2px);box-shadow:0 1px 0 #c17853;
+}
+@media(max-width:650px) and (orientation:portrait) {
+  .mmq-playing #gameScreen .question-wrap {flex:1 1 0;}
+  .mmq-playing #gameScreen #endBtn {min-width:116px;min-height:48px;padding:9px 12px;font-size:16px;}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .mmq-playing #gameScreen #endBtn {min-width:112px;min-height:44px;padding:7px 10px;font-size:15px;}
+}
+.mmq-playing #gameScreen #bubbleField .answer-number {
+  font-size:clamp(19px,5.8vw,42px);
+}

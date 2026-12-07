@@ -1,0 +1,54 @@
+
+/* MMQ premium arcade design — visual-only layer, loaded last. */
+/* Challenge cards: dedicated illustration panel, fixed alignment, full-width CTA. */
+.challenge-stage{background:linear-gradient(145deg,#fff,#fff5e9 65%,#f3efff);border-color:#e6d9ef}
+.challenge-content{min-width:0}
+.challenge-stage .games{gap:clamp(12px,2vw,20px);align-items:stretch}
+.challenge-stage .challenge-card{--accent:#1564b7;--deep:#124d8e;--pale:#e4f8ff;position:relative;display:flex;flex-direction:column;min-width:0;padding:12px;border:2px solid #b9dcf5;border-radius:26px;background:#fff;box-shadow:0 6px 0 #d6e6f6,0 14px 28px #25416d13;overflow:hidden}
+.challenge-stage .challenge-catch-me{--accent:#238247;--deep:#155c36;--pale:#e5f9d8;border-color:#c6e4bc;box-shadow:0 6px 0 #d8ead1,0 14px 28px #25416d13}
+.challenge-art{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:150px;overflow:hidden;border-radius:17px;background:radial-gradient(circle at 74% 75%,#ffffffa8 0 9%,transparent 10%),radial-gradient(circle at 12% 65%,#ffffff80 0 6%,transparent 7%),linear-gradient(145deg,#c9f0ff,#76c6fa);padding:39px 10px 9px}
+.challenge-catch-me .challenge-art{background:radial-gradient(circle at 78% 78%,#ffffff98 0 9%,transparent 10%),radial-gradient(circle at 15% 60%,#ffffff80 0 6%,transparent 7%),linear-gradient(145deg,#fff4b0,#a7e4a1)}
+.challenge-art img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 6px 4px #22446938);z-index:1}
+.challenge-badge{position:absolute;left:9px;top:9px;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 18px);background:#fff;color:var(--deep);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900;line-height:1.25;box-shadow:0 2px 6px #21416b20;z-index:2}
+.challenge-spark{position:absolute;right:12%;top:45%;color:#fff9cd;font-size:32px;line-height:1;pointer-events:none}
+.challenge-copy{padding:12px 5px 3px;flex:1}
+.challenge-stage .challenge-copy h3{font-size:clamp(21px,2.3vw,27px);line-height:1.2;color:var(--deep);margin:0 0 6px}
+.challenge-stage .challenge-copy p{font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.challenge-stage .actions{display:block;margin:14px 3px 7px}
+.challenge-stage .actions .challenge-cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:60px;padding:13px 10px;border-radius:17px;font-size:clamp(17px,2vw,21px);line-height:1.25;text-align:center;background:linear-gradient(165deg,#e85f45,#c13c32);box-shadow:0 5px 0 #96332c,0 9px 15px #b0433729;color:#fff;white-space:normal}
+.challenge-stage .actions .challenge-cta>span:first-child{font-size:18px;flex:0 0 auto}
+.challenge-stage .actions .challenge-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #96332c}
+@media(max-width:760px){.challenge-stage .challenge-card{padding:10px}.challenge-art{min-height:130px}.challenge-art img{width:92px;height:92px}.challenge-stage .actions .challenge-cta{min-height:56px}}
+/* Distinct game palettes; original illustrated mascots are retained. */
+body[data-arcade-game="popubbles"]{--arc:#1863a8;--arc-dark:#174582;--arc-light:#d7f3ff;--arc-mid:#8bd3ff;--arc-halo:#82d0ff;--arc-gold:#ffd967}
+body[data-arcade-game="catch-me"]{--arc:#26784c;--arc-dark:#195b39;--arc-light:#e9f9db;--arc-mid:#afe29f;--arc-halo:#b8e99d;--arc-gold:#ffd967}
+body[data-arcade-game]:not(.mmq-playing){background:radial-gradient(ellipse at 15% 0%,var(--arc-light),transparent 65%),linear-gradient(160deg,#f9fcff,#f1efff 72%,#fff5df)}
+body[data-arcade-game] #menuScreen .hero{background:radial-gradient(circle at 92% 20%,#ffffffbc 0 10%,transparent 11%),linear-gradient(130deg,#fff 15%,var(--arc-light) 65%,var(--arc-mid));border:2px solid var(--arc-mid);border-radius:26px;box-shadow:0 7px 0 #91a9cf32,0 12px 25px #22456d13}
+body[data-arcade-game] #menuScreen .hero h1{color:var(--arc-dark);text-shadow:0 2px 0 #fff}
+body[data-arcade-game] #menuScreen .hero-mascot{filter:drop-shadow(0 6px 7px #263e6840)}
+body[data-arcade-game] #menuScreen .setup-card,body[data-arcade-game] #menuScreen .table-card{border-color:var(--arc-mid);box-shadow:0 6px 0 #a5b8d62b,0 13px 26px #1a386b0c}
+body[data-arcade-game] #menuScreen .setup-card h2,body[data-arcade-game] #menuScreen .table-card h2{color:var(--arc-dark)}
+body[data-arcade-game] #menuScreen .choice-chip.selected{background:linear-gradient(145deg,#fff,var(--arc-light));border-color:var(--arc);color:var(--arc-dark)}
+/* Gameplay HUD: colour, hierarchy and readability, no geometry changes. */
+body[data-arcade-game].mmq-playing{background:radial-gradient(ellipse at 50% 0%,var(--arc-halo),transparent 75%),linear-gradient(145deg,#e8f1ff,#f9eeff)}
+body[data-arcade-game].mmq-playing #gameScreen .game-hud{background:linear-gradient(145deg,#fff,var(--arc-light));border-color:var(--arc-mid);box-shadow:0 4px 0 #22518a20,0 6px 14px #1f44871a}
+body[data-arcade-game].mmq-playing #gameScreen .question-wrap{background:linear-gradient(145deg,var(--arc-dark),var(--arc));box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #14345835}
+body[data-arcade-game].mmq-playing #gameScreen .hud-card{background:linear-gradient(180deg,#fff,#f4f9ff);border-color:#c1d8ed}
+body[data-arcade-game].mmq-playing #gameScreen .hud-card-score,body[data-arcade-game].mmq-playing #gameScreen .hud-score{background:linear-gradient(145deg,#fff6bc,#ffe086);border-color:#dbb84d;color:#704b0b}
+body[data-arcade-game].mmq-playing #gameScreen .hud-card-score strong,body[data-arcade-game].mmq-playing #gameScreen .hud-score strong{color:#794704}
+body[data-arcade-game].mmq-playing #gameScreen .hud-card-timer,body[data-arcade-game].mmq-playing #gameScreen .hud-time{background:linear-gradient(145deg,#f1ebff,#e1d8fa);border-color:#c2afe9;color:#523989}
+body[data-arcade-game].mmq-playing #gameScreen .hud-card-timer strong,body[data-arcade-game].mmq-playing #gameScreen .hud-time strong{color:#523989}
+body[data-arcade-game].mmq-playing #gameScreen .play-card{background:linear-gradient(145deg,#fff,var(--arc-light));border-color:var(--arc-mid);box-shadow:0 4px 10px #244d6822}
+body[data-arcade-game].mmq-playing #gameScreen .bubble-field{background-image:url('../games/popubbles/assets/premium-sky.svg'),url('../games/popubbles/sky.png');background-size:100% 100%,cover;background-position:center;box-shadow:inset 0 0 0 2px #ffffff70}
+body[data-arcade-game].mmq-playing #gameScreen .bubble-field::before,body[data-arcade-game].mmq-playing #gameScreen .bubble-field::after{opacity:.4}
+body[data-arcade-game].mmq-playing #gameScreen .catch-field{background-image:url('../games/catch-me/assets/premium-orchard-overlay.svg'),url('../games/catch-me/assets/orchard-scene.svg');background-size:100% 100%,100% 100%;box-shadow:inset 0 0 0 2px #ffffff70}
+body[data-arcade-game].mmq-playing #gameScreen .answer-bubble img.bubble-art{filter:drop-shadow(0 5px 5px #18568a55) saturate(1.12)}
+body[data-arcade-game].mmq-playing #gameScreen .answer-number{font-weight:900;color:#17385b;text-shadow:0 2px 0 #fff,1px 0 #fff,-1px 0 #fff}
+body[data-arcade-game].mmq-playing #gameScreen .falling-apple img,body[data-arcade-game].mmq-playing #gameScreen .basket{filter:drop-shadow(0 5px 4px #173e3555) saturate(1.1)}
+body[data-arcade-game].mmq-playing #gameScreen .apple-answer{color:#fff;text-shadow:-1.5px -1.5px 0 #781d26,1.5px -1.5px 0 #781d26,-1.5px 1.5px 0 #781d26,1.5px 1.5px 0 #781d26,0 2px 4px #5d2024}
+body[data-arcade-game].mmq-playing #gameScreen .touch-controls button:not(#boostBtn){background:linear-gradient(145deg,#fff,var(--arc-light));border-color:var(--arc-mid);color:var(--arc-dark)}
+body[data-arcade-game] .arcade-leaderboard{border-color:var(--arc-mid)}
+body[data-arcade-game] .arcade-board-head{padding:10px;border-radius:18px;background:linear-gradient(135deg,var(--arc-light),#fff)}
+body[data-arcade-game] .arcade-page-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--arc-dark),var(--arc));border-color:var(--arc-dark);box-shadow:0 4px 0 var(--arc-dark)}
+body[data-arcade-game] #resultScreen .result-grid{gap:10px}
+@media(prefers-reduced-motion:reduce){.challenge-cta{transition:none!important}}

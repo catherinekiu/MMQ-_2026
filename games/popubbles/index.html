@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MMQ! • Popubbles!</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../shared/mmq-responsive.css">
+<link rel="stylesheet" href="../../shared/mmq-arcade.css">
+<link rel="stylesheet" href="../../shared/mmq-premium.css">
+<link rel="stylesheet" href="../../shared/mmq-year3-fit.css">
+<link rel="stylesheet" href="../../shared/mmq-kids-polish.css">
+</head>
+<body data-arcade-game="popubbles">
+<main class="app-shell">
+  <div class="mmq-topnav">
+    <a id="homeLink" class="mmq-home" href="../../START_HERE_EN_GB.html">← <span data-i18n="home">MMQ! Home</span></a>
+    <div class="lang-row">
+      <button id="langEn" class="mmq-mini-btn" type="button">English</button>
+      <button id="langZh" class="mmq-mini-btn" type="button">中文</button>
+    </div>
+  </div>
+
+  <section id="menuScreen" class="screen active">
+    <header class="hero mmq-card">
+      <img class="hero-mascot" src="assets/bubble_mascot.png" alt="" aria-hidden="true">
+      <div>
+        <span id="slotPill" class="mmq-pill">Practice</span>
+        <h1>Popubbles!</h1>
+        <p data-i18n="subtitle">Pop the bubble with the correct multiplication answer.</p>
+      </div>
+    </header>
+
+<section class="arcade-player-card"><label id="arcadeNickLabel" for="arcadeNickname">Player nickname</label><input id="arcadeNickname" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Maths Star"><small id="arcadeNickHint">Use a nickname, not your full name.</small></section>
+    <div class="setup-grid">
+      <section class="setup-card mmq-card">
+        <h2 data-i18n="how">How to play</h2>
+        <div class="steps">
+          <div><span>1</span><p data-i18n="step1">Choose one times table or mix 2–8 tables.</p></div>
+          <div><span>2</span><p data-i18n="step2">Press START GAME! to open the play screen.</p></div>
+          <div><span>3</span><p data-i18n="step3">The game fits your screen automatically.</p></div>
+          <div><span>4</span><p data-i18n="step4">Press START NOW! when you are ready.</p></div>
+          <div><span>5</span><p data-i18n="step5">Read the question and tap the correct bubble.</p></div>
+        </div>
+      </section>
+
+      <section class="setup-card mmq-card">
+        <h2 data-i18n="playMode">Play mode</h2>
+        <div class="choice-row">
+          <button class="choice-chip" data-time="untimed" type="button"><span aria-hidden="true">🌤️</span> <span data-i18n="untimed">Untimed</span></button>
+          <button class="choice-chip" data-time="timed" type="button"><img class="chip-icon" src="assets/timer.png" alt=""> <span data-i18n="timed">Timed • 60 s</span></button>
+        </div>
+        <p id="timeNote" class="note"></p>
+        <h3 data-i18n="motion">Bubble movement</h3>
+        <div class="choice-row">
+          <button class="choice-chip speed-chip" data-speed="slow" type="button">🐢 <span data-i18n="slow">Slow</span></button>
+          <button class="choice-chip speed-chip" data-speed="medium" type="button">🐇 <span data-i18n="medium">Medium</span></button>
+          <button class="choice-chip speed-chip" data-speed="fast" type="button">⚡ <span data-i18n="fast">Fast</span></button>
+        </div>
+      </section>
+    </div>
+
+    <section class="table-card mmq-card">
+      <h2 data-i18n="chooseTable">Choose a times table</h2>
+      <div id="tableButtons" class="table-grid"></div>
+
+      <div class="choice-divider" aria-hidden="true"><span data-i18n="or">OR</span></div>
+
+      <div class="mixed-box">
+        <div class="mixed-head">
+          <div>
+            <h3 data-i18n="mixed">Mixed Times Tables</h3>
+            <p data-i18n="mixedHelp">Choose any 2–8 tables, or select all ×2–×9.</p>
+          </div>
+          <span id="mixedCount" class="mixed-count">0/8</span>
+        </div>
+        <div id="mixedButtons" class="table-grid mini"></div>
+        <div class="mixed-actions">
+          <button id="mixedAll" class="mixed-action mixed-all" type="button" aria-pressed="false"><span aria-hidden="true">★</span> <span data-i18n="mixedAll">Select all ×2–×9</span></button>
+          <button id="mixedClear" class="mixed-action mixed-clear" type="button"><span data-i18n="mixedClear">Clear</span></button>
+        </div>
+      </div>
+
+      <div class="start-zone" aria-live="polite">
+        <p id="startHint" class="start-hint" data-i18n="chooseFirst">Choose one table above, or choose 2–8 for Mixed.</p>
+        <button id="startGameBtn" class="start-game-btn" type="button" aria-describedby="startHint" disabled>
+          <span class="start-play" aria-hidden="true">▶</span>
+          <span data-i18n="startGame">OPEN GAME</span>
+        </button>
+      </div>
+    </section>
+    <section class="arcade-leaderboard" data-location="menu"></section>
+  </section>
+
+  <section id="gameScreen" class="screen">
+    <div class="game-hud mmq-card">
+      <div class="question-wrap">
+        <span data-i18n="question">Question</span>
+        <strong id="questionText">2 × 3 = ?</strong>
+      </div>
+
+      <div class="stats">
+        <div class="hud-card hud-card-score"><span class="hud-symbol" aria-hidden="true">⭐</span><span data-i18n="score">Score</span><strong id="score">0</strong></div>
+        <div class="hud-card"><span class="hud-symbol" aria-hidden="true">🎯</span><span data-i18n="attempts">Attempts</span><strong id="attempts">0</strong></div>
+        <div class="hud-card hud-card-timer"><img src="assets/timer.png" alt=""><span id="timeLabel">Time</span><strong id="timer">0</strong></div>
+        <div class="hud-card speed-hud"><span id="speedIcon" class="hud-symbol" aria-hidden="true">🐇</span><span data-i18n="speed">Speed</span><strong id="speedValue">Medium</strong></div>
+      </div>
+
+      <button id="endBtn" class="end-btn" type="button"><img src="assets/finish.png" alt=""><span data-i18n="end">End game</span></button>
+    </div>
+
+    <div id="progressTrack" class="progress-track"><div id="progressBar"></div></div>
+
+    <section class="play-card mmq-card">
+      <div id="feedback" class="feedback-toast" role="status" aria-live="polite"></div>
+      <div id="bubbleField" class="bubble-field" aria-label="Answer bubbles">
+        <div id="readyPanel" class="ready-panel" role="region" aria-labelledby="readyTitle">
+          <img class="ready-mascot" src="assets/bubble_mascot.png" alt="" aria-hidden="true">
+          <div class="ready-copy">
+            <span class="ready-kicker" data-i18n="beforeStart">BEFORE YOU START</span>
+            <h2 id="readyTitle" data-i18n="adjustTitle">Ready to pop?</h2>
+            <p data-i18n="adjustHelp">Read the question and pop the correct bubble.</p>
+            <div class="adjust-tip" data-i18n="adjustTip">Press Start when ready. Your game begins after 5 seconds.</div>
+            <button id="startNowBtn" class="start-now-btn" type="button">
+              <span class="start-play" aria-hidden="true">▶</span>
+              <span data-i18n="startNow">START GAME!</span>
+            </button>
+          </div>
+        </div>
+        <div class="float-guide" aria-hidden="true">↑</div>
+<div id="feedbackOverlay" class="feedback-overlay mmq-answer-pop hidden" aria-hidden="true"><img id="feedbackImage" src="assets/correct.png" alt=""><div class="mmq-answer-copy"><strong id="feedbackText"></strong><span id="feedbackFact"></span></div><span class="mmq-answer-spark" aria-hidden="true">✦ ★ ✦</span></div>
+      </div>
+    </section>
+  </section>
+
+  <section id="resultScreen" class="screen result-screen mmq-card" data-tier="good">
+    <div class="result-bubbles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="result-hero">
+      <div class="result-mascot-wrap">
+        <img class="result-mascot" src="assets/bubble_mascot.png" alt="" aria-hidden="true">
+        <span id="resultBadge" class="result-badge">Bubble Star</span>
+      </div>
+
+      <div class="result-headings">
+        <span id="resultCelebration" class="result-celebration">Well done!</span>
+        <h2 id="resultTitle" data-i18n="finished">Game finished!</h2>
+        <p id="resultMessage" class="result-message"></p>
+        <p id="resultEncouragement" class="result-encouragement"></p>
+      </div>
+
+      <div class="result-score-orb" aria-label="Score orb">
+        <span data-i18n="score">Score</span>
+        <strong id="rScore">0</strong>
+      </div>
+    </div>
+
+    <div id="resultStars" class="result-stars" aria-label="Result stars">
+      <span class="result-star">⭐</span>
+      <span class="result-star">⭐</span>
+      <span class="result-star">⭐</span>
+    </div>
+
+    <div class="result-summary-chips" aria-label="Game summary">
+      <span id="resultModeChip" class="result-chip">Untimed</span>
+      <span id="resultTableChip" class="result-chip">×2</span>
+      <span id="resultSpeedChip" class="result-chip">Medium</span>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-stat-card">
+        <span class="result-stat-icon" aria-hidden="true">⏱️</span>
+        <span data-i18n="timeSpent">Time</span>
+        <strong id="rTime">0 s</strong>
+      </div>
+      <div class="result-stat-card">
+        <span class="result-stat-icon" aria-hidden="true">✅</span>
+        <span data-i18n="correct">Correct</span>
+        <strong id="rCorrect">0</strong>
+      </div>
+      <div class="result-stat-card">
+        <span class="result-stat-icon" aria-hidden="true">⚡</span>
+        <span data-i18n="speedRate">Speed rate</span>
+        <strong id="rSpeed">0/min</strong>
+      </div>
+      <div class="result-stat-card">
+        <span class="result-stat-icon" aria-hidden="true">🎯</span>
+        <span data-i18n="accuracy">Accuracy</span>
+        <strong id="rAccuracy">0%</strong>
+      </div>
+      <div class="result-stat-card">
+        <span class="result-stat-icon" aria-hidden="true">🌟</span>
+        <span data-i18n="fluency">Fluency</span>
+        <strong id="rFluency">0/min</strong>
+      </div>
+    </div>
+
+    <div class="result-meters">
+      <div class="result-meter">
+        <div class="result-meter-head">
+          <span data-i18n="accuracy">Accuracy</span>
+          <strong id="rAccuracyMeter">0%</strong>
+        </div>
+        <div class="meter-track"><div id="rAccuracyBar" class="meter-fill"></div></div>
+      </div>
+      <div class="result-meter">
+        <div class="result-meter-head">
+          <span data-i18n="fluency">Fluency</span>
+          <strong id="rFluencyMeter">0/min</strong>
+        </div>
+        <div class="meter-track"><div id="rFluencyBar" class="meter-fill secondary"></div></div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button id="againBtn" class="mmq-btn" type="button" data-i18n="again">Play again</button>
+      <a id="resultHome" class="mmq-btn secondary" href="../../START_HERE_EN_GB.html" data-i18n="home">MMQ! Home</a>
+    </div>
+    <section class="arcade-leaderboard" data-location="result"></section>
+  </section>
+</main>
+<div id="arcadeCountdown" role="dialog" aria-modal="true" aria-labelledby="arcadeCountdownTitle" hidden>
+ <div class="arcade-count-card"><img class="arcade-count-mascot" src="assets/bubble_mascot.png" alt=""><h2 id="arcadeCountdownTitle">Get ready!</h2><div id="arcadeCountdownNumber" role="status" aria-live="assertive" aria-atomic="true">5</div><p id="arcadeCountdownTip">Your game starts when the countdown ends.</p></div>
+</div>
+<script src="../../shared/mmq-arcade.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
